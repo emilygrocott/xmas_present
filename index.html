@@ -1,11 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hi Patrick</title>
-</head>
+<!DOCTYPE html>
+<html>
 <body>
-  <h1>Hi Patrick</h1>
+
+  <!-- Login Screen -->
+  <div id="login-box">
+    <label for="pass">Take a guess!</label>
+    <input type="password" id="pass">
+    <button onclick="checkPassword()">Submit</button>
+  </div>
+
+  <!-- Hidden Website Content -->
+  <div id="secret-content" style="display: none;">
+    <h1>Hi Patrick :)</h1>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById("pass").value;
+      if (input === "pattycakes") {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("secret-content").style.display = "block";
+      } else {
+        alert("Try again dummy");
+      }
+    }
+  </script>
+
 </body>
 </html>
