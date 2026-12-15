@@ -127,6 +127,8 @@
       if (enteredPassword === correctPassword) {
         document.getElementById("login-box").style.display = "none";
         document.getElementById("protected-content").style.display = "block";
+        window.location.href = "loading.html";
+
       } else {
         errorMsg.style.display = "block";
       }
