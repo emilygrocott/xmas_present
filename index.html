@@ -1,27 +1,134 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protected Page</title>
+  <style>
+    /* Modern, centered styling */
+     * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #617C58; /* Pure black background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #f9fafb; /* Light text */
+    }
+
+    /* Dark Login Card */
+    #login-box {
+      background: #3A5F0B; /* Dark gray card so it stands out from black */
+      padding: 2.5rem;
+      border-radius: 12px;
+      border: 1px solid #374151; /* Subtle dark border */
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    #login-box h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    #login-box p {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: #004225;
+      color: #ffffff;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="password"]:focus {
+      border-color: #3b82f6;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #228B22;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #355E3B;
+    }
+
+    #error-msg {
+      color: #f87171; /* Lighter red for dark background */
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* Hidden Protected Content */
+    #protected-content {
+      display: none;
+      padding: 2rem;
+      max-width: 800px;
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
 <body>
 
-  <!-- Login Screen -->
+  <!-- Password Prompt -->
   <div id="login-box">
-    <label for="pass">Take a guess!</label>
-    <input type="password" id="pass">
-    <button onclick="checkPassword()">Submit</button>
+    <h2>For Patrick's Eyes Only</h2>
+    <form onsubmit="checkPassword(event)">
+      <input type="password" id="password-input" placeholder="password please please please" required>
+      <button type="submit">submit</button>
+    </form>
+    <p id="error-msg">Try again dummy</p>
   </div>
 
-  <!-- Hidden Website Content -->
-  <div id="secret-content" style="display: none;">
-    <h1>Hi Patrick :)</h1>
+  <!-- Your Actual Website Content -->
+  <div id="protected-content">
+    <h1>loading ...</h1>
   </div>
 
   <script>
-    function checkPassword() {
-      const input = document.getElementById("pass").value;
-      if (input === "pattycakes") {
+    function checkPassword(event) {
+      event.preventDefault(); // Prevents the page from refreshing
+      
+      const correctPassword = "pattycakes";
+      const enteredPassword = document.getElementById("password-input").value;
+      const errorMsg = document.getElementById("error-msg");
+
+      if (enteredPassword === correctPassword) {
         document.getElementById("login-box").style.display = "none";
-        document.getElementById("secret-content").style.display = "block";
+        document.getElementById("protected-content").style.display = "block";
       } else {
-        alert("Try again dummy");
+        errorMsg.style.display = "block";
       }
     }
   </script>
