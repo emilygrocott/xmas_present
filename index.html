@@ -110,7 +110,7 @@
     </form>
     <p id="error-msg">Try again dummy</p>
   </div>
-  
+
   <script>
     function checkPassword(event) {
       event.preventDefault(); // Prevents the page from refreshing
@@ -120,8 +120,6 @@
       const errorMsg = document.getElementById("error-msg");
 
       if (enteredPassword === correctPassword) {
-        document.getElementById("login-box").style.display = "none";
-        document.getElementById("protected-content").style.display = "block";
         window.location.href = "loading.html";
 
       } else {

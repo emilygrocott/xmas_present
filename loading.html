@@ -6,30 +6,25 @@
   <img id="slideshow" src="photos/loading1.jpg" style="max-width: 80%; max-height: 80vh;" alt="Slideshow">
 
   <script>
-    // 1. Add your image file paths here
     const images = ["photos/loading1.jpg", "photos/loading2.jpg", "photos/loading3.jpg", "photos/loading4.jpg", "photos/loading5.jpg", "photos/loading6.jpg", "photos/loading7.jpg", "photos/loading8.jpg", "photos/loading9.jpg", "photos/loading10.jpg"];
-    
-    // 2. Set the time per image in milliseconds (3000 = 3 seconds)
-    const timePerImage = 200; 
-    
-    // 3. Set the page you want to go to when finished
-    const nextPage = "nextpage.html"; 
+    let timePerImage = 600; 
 
     let currentIndex = 0;
     const imgElement = document.getElementById("slideshow");
 
-    const timer = setInterval(() => {
+    function showNextImage() {
       currentIndex++;
 
       if (currentIndex < images.length) {
-        // Show the next image
         imgElement.src = images[currentIndex];
+        timePerImage -= 50;
+        setTimeout(showNextImage, timePerImage);
       } else {
-        // Stop the timer and redirect once all images have shown
-        clearInterval(timer);
         window.location.href = "coach.html";
       }
-    }, timePerImage);
+    }
+
+    setTimeout(showNextImage, timePerImage);
   </script>
 
 </body>
