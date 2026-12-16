@@ -1,34 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loading Page</title>
-  <style>
-    /* Modern, centered styling */
+<html>
+<body style="background-color: black; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
 
-    body {
-      background-color: #000000; /* Pure black background */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      color: #f9fafb; /* Light text */
-    }
+  <!-- The image display -->
+  <img id="slideshow" src="photos/loading1.jpg" style="max-width: 80%; max-height: 80vh;" alt="Slideshow">
 
-    /* Loading content */
-    #loading-content {
-      padding: 2rem;
-      max-width: 800px;
-    }
-  </style>
-</head>
-<body>
-  <!-- Your Actual Website Content -->
-  <div id="loading-content">
-    <h1>loading ...</h1>
-  </div>
+  <script>
+    // 1. Add your image file paths here
+    const images = ["photos/loading1.jpg", "photos/loading2.jpg", "photos/loading3.jpg", "photos/loading4.jpg", "photos/loading5.jpg", "photos/loading6.jpg", "photos/loading7.jpg", "photos/loading8.jpg", "photos/loading9.jpg", "photos/loading10.jpg"];
+    
+    // 2. Set the time per image in milliseconds (3000 = 3 seconds)
+    const timePerImage = 200; 
+    
+    // 3. Set the page you want to go to when finished
+    const nextPage = "nextpage.html"; 
 
+    let currentIndex = 0;
+    const imgElement = document.getElementById("slideshow");
+
+    const timer = setInterval(() => {
+      currentIndex++;
+
+      if (currentIndex < images.length) {
+        // Show the next image
+        imgElement.src = images[currentIndex];
+      } else {
+        // Stop the timer and redirect once all images have shown
+        clearInterval(timer);
+        window.location.href = "coach.html";
+      }
+    }, timePerImage);
+  </script>
 
 </body>
-</html> 
+</html>
