@@ -158,7 +158,8 @@
 
     <!-- hidden until Next is clicked on Q5 -->
     <div id="doneScreen" style="display: none;">
-      <h2>All Done!</h2>
+      <h2>FIN</h2>
+      <img src="photos/finish.jpeg" alt="Finish Line" style="width: 100%; border-radius: 8px; margin-bottom: 12px;">
       <p id="finalSpeedText" style="font-size: 14px;"></p>
       <button class="action-btn" id="restartBtn">Back to Start</button>
     </div>
@@ -185,7 +186,7 @@
         question: "How much sleep will Patrick get?",
         options: [
           { img: "photos/sleep1.jpeg", caption: "8 hours", speedChange: -200, feedback: "Not too little, not too much" },
-          { img: "photos/sleep2.jpeg", caption: "0 hours", speedChange: 600, feedback: "What're you crazy???" },
+          { img: "photos/sleep2.jpeg", caption: "0 hours", speedChange: 600, feedback: "What're you, crazy???" },
           { img: "photos/sleep3.jpeg", caption: "5 hours", speedChange: -450, feedback: "Interestingly enough, Patrick runs best on minimal sleep!" },
           { img: "photos/sleep4.jpeg", caption: "11 hours", speedChange: 300, feedback: "Uh oh! Patrick slept through his alarm and didn't have time to warmup" }
         ]
@@ -205,16 +206,16 @@
           { img: "photos/dogs1.jpeg", caption: "Ski Boots", speedChange: 600, feedback: "Did Patrick grab the wrong bag?" },
           { img: "photos/dogs2.jpeg", caption: "Bread Shoes", speedChange: 300, feedback: "Loafers, if you will" },
           { img: "photos/dogs3.jpeg", caption: "New Balance SuperComp Elite", speedChange: -450, feedback: "I'm contractually required to make this the fastest option" },
-          { img: "photos/dogs4.jpeg", caption: "Asics Gel Nimbus", speedChange: -200, feedback: "BLECH!!!" }
+          { img: "photos/dogs4.jpeg", caption: "Asics Gel Nimbus", speedChange: -200, feedback: "Not his first choice!" }
         ]
       },
       {
-        question: "Question 5",
+        question: "Last Mile! What will Patrick do to finish strong?",
         options: [
-          { img: "", caption: "Option 1", speedChange: -450, feedback: "CAPTION" },
-          { img: "", caption: "Option 2", speedChange: -200, feedback: "CAPTION" },
-          { img: "", caption: "Option 3", speedChange: 300, feedback: "CAPTION" },
-          { img: "", caption: "Option 4", speedChange: 600, feedback: "CAPTION" }
+          { img: "photos/finish1.jpeg", caption: "All out sprint", speedChange: 300, feedback: "Oh no! Patrick kicked too much too fast and slowed to a 6:50 pace" },
+          { img: "photos/finish2.jpeg", caption: "Stay settled, push at 800m", speedChange: -200, feedback: "Kick where?" },
+          { img: "photos/finish3.jpeg", caption: "Take a breather", speedChange: 600, feedback: "Hot Cocoa break?" },
+          { img: "photos/finish4.jpeg", caption: "Ramp it up, start pushing pace", speedChange: -450, feedback: "Empty that tank!" }
         ]
       }
     ];
@@ -231,7 +232,7 @@
 
     const stops = ['5%', '21%', '37%', '53%', '69%', '85%'];
     let currentQuestion = 0;
-    let slideDuration = 1500;
+    let slideDuration = 2000;
     let hasAnswered = false;
 
     function loadQuestion() {
@@ -262,7 +263,7 @@
       feedbackCaption.textContent = option.feedback;
 
       slideDuration = Math.max(400, Math.min(4000, slideDuration + option.speedChange));
-      const flipDuration = Math.max(100, slideDuration / 5);
+      const flipDuration = Math.max(100, slideDuration / 6);
 
       walker.style.setProperty('--slide-speed', `${slideDuration}ms`);
       walker.style.setProperty('--flip-speed', `${flipDuration}ms`);
@@ -284,17 +285,20 @@
     // Clicking "Next" on Question 5 transitions to the finish screen
     nextBtn.addEventListener('click', () => {
       quizContent.style.display = 'none';
-      finalSpeedText.textContent = `Final speed: ${(slideDuration / 1000).toFixed(1)}s per step`;
+      getSpeed =(Math.sqrt((slideDuration / 1000).toFixed(1))) * 8;
+      minutes = Math.floor(getSpeed);
+      seconds = Math.round((getSpeed - minutes) * 60);
+      finalSpeedText.textContent = `Congrats! Patrick's 5k pace was ${minutes} minutes and ${seconds} seconds!`;
       doneScreen.style.display = 'block';
     });
 
     // Reset everything back to Question 1 and starting position/speed
     restartBtn.addEventListener('click', () => {
       currentQuestion = 0;
-      slideDuration = 1500;
+      slideDuration = 2000;
 
-      walker.style.setProperty('--slide-speed', '1500ms');
-      walker.style.setProperty('--flip-speed', '300ms');
+      walker.style.setProperty('--slide-speed', '2000ms');
+      walker.style.setProperty('--flip-speed', '400ms');
       walker.style.left = stops[0];
 
       doneScreen.style.display = 'none';
