@@ -285,9 +285,10 @@
     // Clicking "Next" on Question 5 transitions to the finish screen
     nextBtn.addEventListener('click', () => {
       quizContent.style.display = 'none';
-      getSpeed =(Math.sqrt((slideDuration / 1000).toFixed(1))) * 8;
-      minutes = Math.floor(getSpeed);
-      seconds = Math.round((getSpeed - minutes) * 60);
+      getSpeed = (slideDuration/1000).toFixed(1);
+      speeds = (10/9)*(getSpeed - 0.4) + 5
+      minutes = Math.floor(speeds);
+      seconds = Math.round((speeds - minutes) * 60);
       finalSpeedText.textContent = `Congrats! Patrick's 5k pace was ${minutes} minutes and ${seconds} seconds!`;
       doneScreen.style.display = 'block';
     });
